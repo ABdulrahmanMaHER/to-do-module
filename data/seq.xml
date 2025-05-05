@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <record id="to_do_seq_rec" model="ir.sequence">
+            <field name="name">to do seq</field>
+            <field name="code">to_do_seq</field>
+            <field name="prefix">TS</field>
+            <field name="padding">10</field>
+        </record>
+    </data>
+</odoo>

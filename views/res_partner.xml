@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <data>
+        <record id="res_partner_form" model="ir.ui.view">
+            <field name="name">res partner form View</field>
+            <field name="model">res.partner</field>
+            <field name="inherit_id" ref="base.view_partner_form"/>
+            <field name="arch" type="xml">
+                <field name="price" position="after">
+                  <notebook>
+                      <page string="Assigned Tasks">
+                        <field name="tasks">
+                          <list editable="bottom">
+                            <field name="ref"/>
+                            <field name="name"/>
+                            <field name="description"/>
+                            <field name="due_date"/>
+                            <field name="status"/>
+                          </list>
+                        </field>
+                      </page>
+                  </notebook>
+                </field>
+            </field>
+        </record>
+    </data>
+</odoo>

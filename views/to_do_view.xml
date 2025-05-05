@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+  <data>
+      <record id="to_do_list_form_view" model="ir.ui.view">
+          <field name="name">To-Do Task Form View</field>
+          <field name="model">to.do</field>
+          <field name="arch" type="xml">
+          <form class="form_header">
+            <header>
+              <button name="status_new" type="object" string="New" class="btn btn-primary"
+                      modifiers="{'invisible': [('status', 'in', ['completed', 'closed'])}"/>
+              <button name="status_in_progress" type="object" string="In Progress" class="btn btn-secondary"
+                      modifiers="{'invisible': [('status', 'in', ['completed', 'closed'])}"/>
+              <button name="status_complete" type="object" string="Completed" class="btn btn-success"
+                      modifiers="{'invisible': [('status', 'in', ['closed'])}"/>
+            </header>
+
+            <sheet>
+
+              <!-- Ribbons -->
+              <widget name="web_ribbon" title="Archived" bg-color="text-bg-danger" invisible="active"/>
+              <widget name="web_ribbon" title="Closed" bg-color="text-bg-danger" invisible="status != 'closed'"/>
+              <widget name="web_ribbon" title="Completed" bg-color="text-bg-success" invisible="status != 'completed'"/>
+
+              <!-- title-->
+              <div class="oe_title">
+                <label for="ref" class="oe_form_label"/>
+                <h1>
+                  <field name="ref" class="oe_inline" readonly="1"/>
+                </h1>
+              </div>
+
+              <div class="oe_title">
+                <label for="name" class="oe_form_label"/>
+                <h3>
+                  <field name="name" class="oe_inline"
+                         modifiers="{'readonly': [('can_edit_fields', '=', False)]}"/>
+                </h3>
+              </div>
+
+              <group>
+                <group string="Task Information">
+                  <field name="description"
+                         modifiers="{'readonly': [('can_edit_fields', '=', False)]}"/>
+                  <field name="active" invisible="1"/>
+                  <field name="due_date" widget="date" options="{'datepicker': true}"
+                         modifiers="{'readonly': [('can_edit_fields', '=', False)]}"/>
+                  <field name="estimated_time"
+                         modifiers="{'readonly': [('can_edit_fields', '=', False)]}"/>
+                  <field name="remaining_time" readonly="1"/>
+                  <field name="time_over" invisible="1"/>
+                </group>
+                <group string="Assigned To">
+                  <field name="assigned_to" widget="many2many_tags"
+                         modifiers="{'invisible': [('can_edit_fields', '=', False)]}"/>
+                </group>
+              </group>
+
+              <notebook>
+                <page string="Timesheets">
+                <field name="timesheets"
+                       modifiers="{'readonly': [('status', 'in', ['closed', 'completed'])]}">
+                    <list editable="bottom">
+                        <field name="date"/>
+                        <field name="description"/>
+                        <field name="time"/>
+                    </list>
+                </field>
+                </page>
+              </notebook>
+
+              <div class="oe_chatter">
+                <field name="message_ids"/>
+              </div>
+            </sheet>
+        </form>
+
+          </field>
+        </record>
+
+
+
+      <!-- Enhanced list View for To-Do Tasks -->
+    <record id="to_do_list_tree" model="ir.ui.view">
+      <field name="name">To-Do Task Tree View</field>
+      <field name="model">to.do</field>
+      <field name="arch" type="xml">
+        <list string="To-Do Tasks" decoration-success="status == 'completed'"
+              decoration-danger="status != 'completed' and is_late == True or time_over == True" multi_edit="1">
+          <field name="ref"/>
+          <field name="name"/>
+          <field name="due_date"/>
+          <field name="status"/>
+        </list>
+      </field>
+    </record>
+
+
+    <!-- Enhanced Search View for To-Do Tasks -->
+    <record id="to_do_list_search_view" model="ir.ui.view">
+      <field name="name">To-Do Task Search View</field>
+      <field name="model">to.do</field>
+      <field name="arch" type="xml">
+        <search string="Search To-Do Tasks">
+          <field name="name" string="Task"/>
+          <field name="assigned_to" string="Assigned To"/>
+          <filter name="new_status_filter" string="New" domain="[('status','=','new')]"/>
+          <filter name="in_progress_status_filter" string="In Progress" domain="[('status','=','in_progress')]"/>
+          <filter name="completed_status_filter" string="Completed" domain="[('status','=','completed')]"/>
+          <filter name="closed_status_filter" string="Closed" domain="[('status','=','closed')]"/>
+          <filter name="group_status" string="Group by Status" context="{'group_by':'status'}"/>
+          <filter name="group_assigned_to" string="Group by Person" context="{'group_by':'assigned_to'}"/>
+        </search>
+      </field>
+    </record>
+
+            <!-- Server Action for to.do Model -->
+    <record id="to_do_server_action_record" model="ir.actions.server">
+      <field name="name">Closed</field>
+      <field name="model_id" ref="model_to_do"/>
+      <field name="binding_model_id" ref="model_to_do"/>
+      <field name="state">code</field>
+      <field name="code"><![CDATA[
+      action = records.status_closed()
+      ]]></field>
+    </record>
+
+            <!-- Server Action for assigned to wizard Model -->
+    <record id="action_assign_tasks_server" model="ir.actions.server">
+      <field name="name">Assign Tasks</field>
+      <field name="model_id" ref="model_to_do"/>
+      <field name="binding_model_id" ref="model_to_do"/>
+      <field name="binding_type">action</field>
+      <field name="state">code</field>
+      <field name="code">action = records.assign_to_wizard()</field>
+    </record>
+
+    <record id="to_do_action_record" model="ir.actions.act_window">
+      <field name="name">To-Do Tasks</field>
+      <field name="res_model">to.do</field>
+    </record>
+
+
+    <!-- Menu Item to Access the Action -->
+    <menuitem id="to_do_action_menu_id"
+              name="To-Do Tasks"
+              parent="to_do_2nd_base_menu"
+              action="to_do_action_record"
+    />
+
+  </data>
+</odoo>

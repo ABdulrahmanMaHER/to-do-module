@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+  <data>
+    <!-- Report Action -->
+    <record id="to_do_report_rec" model="ir.actions.report">
+      <field name="name">Print</field>
+      <field name="model">to.do</field>
+      <field name="report_type">qweb-html</field>
+      <field name="binding_model_id" ref="model_to_do"/>
+      <field name="binding_type">report</field>
+      <field name="report_name">TO_DO.to_do_report_template</field>
+    </record>
+
+    <!-- Report Template -->
+<template id="to_do_report_template">
+  <t t-call="web.html_container">
+    <t t-foreach="docs" t-as="doc">
+      <div class="page">
+        <div>
+          <strong>REF:</strong> <t t-esc="doc.ref"/><br/>
+          <strong>TASK:</strong> <t t-esc="doc.name"/><br/>
+          <strong>Due Date:</strong> <t t-esc="doc.due_date"/><br/>
+          <strong>Assign To:</strong>
+          <t t-if="doc.assigned_to">
+            <t t-esc="doc.assigned_to.name"/>
+          </t>
+          <t t-else="-">Not Assigned</t><br/>
+          <strong>Estimated Time:</strong> <t t-esc="doc.estimated_time"/> H
+        </div>
+
+        <div style="margin-top: 20px;">
+          <strong>Description:</strong><br/>
+          <p><t t-esc="doc.description"/></p>
+        </div>
+
+        <div style="margin-top: 20px;">
+          <table class="table table-sm" style="width:100%; border: 1px solid black;" cellpadding="4">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Ref</th>
+                <th>Date</th>
+                <th>Description</th>
+                <th>Time</th>
+              </tr>
+            </thead>
+            <tbody>
+              <t t-foreach="doc.timesheets" t-as="line" t-set="counter" t-value="0">
+                <tr>
+                  <td><t t-esc="line_index + 1"/></td>
+                  <td><t t-esc="line.date"/></td>
+                  <td><t t-esc="line.description"/></td>
+                  <td><t t-esc="line.time"/> H</td>
+                </tr>
+              </t>
+              <tr>
+                <td colspan="3"><strong>Total Time</strong></td>
+                <td>
+                  <t t-esc="sum([line.time for line in doc.timesheets])"/> h
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div style="margin-top: 30px;">
+          <p>Company email, phone, register number</p>
+        </div>
+
+      </div>
+    </t>
+  </t>
+</template>
+
+  </data>
+</odoo>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <menuitem id="to_do_base_menu"
+                  name="TO DO"
+                  web_icon="TO_DO,static\description\icon.png"
+        />
+
+        <menuitem id="to_do_2nd_base_menu"
+                  name="All Tasks"
+                  parent="to_do_base_menu"
+        />
+
+    </data>
+</odoo>

@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_to_do,access_to_do,model_to_do,,1,1,1,1
+access_time_sheets,access_time_sheets,model_time_sheets,,1,1,1,1
+access_assigned_task_wizard,access_assigned_task_wizard,model_assigned_task_wizard,,1,1,1,1
